@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SI-SISKA | SD Negeri 1 Tri Mulya</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .toolbar {
+      background: #1E1B4B;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .toolbar .app-title {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toolbar a {
+      color: #C7D2FE;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .toolbar a:hover {
+      text-decoration: underline;
+    }
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+    .fallback {
+      display: none;
+      text-align: center;
+      padding: 40px;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      background: white;
+    }
+    .fallback p {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    .btn {
+      background: #4F46E5;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    /* Tampilkan fallback jika iframe gagal (opsional, handled by script) */
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="app-title">
+      <span>📊 SI-SISKA</span>
+      <span style="font-size: 14px; font-weight: 400; color: #A5B4FC;">SD Negeri 1 Tri Mulya</span>
+    </div>
+    <div>
+      <a href="https://script.google.com/macros/s/AKfycbxSAC5AKgne1mxai7e7mPWNXdZXEnDGLytrNIU7RDrCH1sEGS8p5k_PPJwCh093a0SS/exec" target="_blank" rel="noopener">
+        🔗 Buka di Tab Baru
+      </a>
+    </div>
+  </div>
+
+  <iframe id="appFrame" 
+          src="https://script.google.com/macros/s/AKfycbxSAC5AKgne1mxai7e7mPWNXdZXEnDGLytrNIU7RDrCH1sEGS8p5k_PPJwCh093a0SS/exec"
+          allow="camera;microphone;fullscreen"
+          sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals">
+  </iframe>
+
+  <div class="fallback" id="fallback">
+    <div>
+      <p>😕 Aplikasi tidak dapat dimuat di dalam frame.<br>Silakan buka melalui tombol di bawah ini.</p>
+      <a href="https://script.google.com/macros/s/AKfycbxSAC5AKgne1mxai7e7mPWNXdZXEnDGLytrNIU7RDrCH1sEGS8p5k_PPJwCh093a0SS/exec" 
+         target="_blank" class="btn">
+         Buka SI-SISKA
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const iframe = document.getElementById('appFrame');
+    const fallback = document.getElementById('fallback');
+
+    // Deteksi jika iframe gagal dimuat setelah beberapa detik
+    let loaded = false;
+    iframe.addEventListener('load', () => {
+      loaded = true;
+    });
+
+    setTimeout(() => {
+      if (!loaded) {
+        iframe.style.display = 'none';
+        fallback.style.display = 'flex';
+      }
+    }, 8000);
+
+    // Juga tangani error jika halaman ditolak (misal X-Frame-Options berubah)
+    window.addEventListener('message', (e) => {
+      // Tidak ada tindakan khusus, hanya antisipasi
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# SI-SISKA Web Wrapper
+
+Halaman pembungkus untuk aplikasi **SI-SISKA** (Sistem Analisis TKA SD) yang berjalan di Google Apps Script.
+
+Aplikasi asli:  
+[https://script.google.com/macros/s/AKfycbxSAC5AKgne1mxai7e7mPWNXdZXEnDGLytrNIU7RDrCH1sEGS8p5k_PPJwCh093a0SS/exec](https://script.google.com/macros/s/AKfycbxSAC5AKgne1mxai7e7mPWNXdZXEnDGLytrNIU7RDrCH1sEGS8p5k_PPJwCh093a0SS/exec)
+
+## Cara Deploy
+
+### GitHub Pages
+1. Upload file `index.html` ke repository (bisa langsung di root atau folder `docs`).
+2. Buka **Settings > Pages**, pilih branch dan folder, lalu save.
+3. Akses melalui `https://username.github.io/repo-name`.
+
+### Vercel
+1. Install Vercel CLI atau hubungkan repository GitHub.
+2. Deploy, Vercel akan otomatis mendeteksi static site.
+3. Domain dapat disesuaikan.
+
+## Catatan
+- Aplikasi Google Apps Script sudah mengizinkan iframe (`XFrameOptionsMode.ALLOWALL`).
+- Jika muncul pesan "tidak dapat dimuat", klik tombol "Buka di Tab Baru" untuk akses langsung.
